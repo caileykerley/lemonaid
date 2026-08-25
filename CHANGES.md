@@ -1,3 +1,13 @@
+# 0.18.0 (unreleased)
+
+#### Added
+
+- **Digits 1-9 then 0 switch to that session**, numbered from the top of the list. The number is the row's position and nothing else: it renumbers when the list reorders, so it is a shortcut for the row you can see rather than a name a session keeps.
+
+  Only the first ten rows carry a digit; past that you scroll. A second digit would need a timeout to tell `1` from `12`, and that wait would be paid on every jump.
+
+  The non-switchable table stays unnumbered - those are sessions no terminal here can switch to, so a jump would name a row it cannot act on. Set `jump_by_number = false` under the keybindings config to leave digits unbound.
+
 # 0.17.0 (2026-08-25)
 
 #### Added
