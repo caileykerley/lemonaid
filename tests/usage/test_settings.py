@@ -60,3 +60,9 @@ def test_overall_options(capsys):
     assert settings.parse({"overall_pace": "no"}).overall_pace is True
     assert "overall_pace" in capsys.readouterr().err
     assert settings.parse({"overall_min_window_minutes": 60}).overall_min_window_minutes == 60
+
+
+def test_min_percent_outside_0_to_100_is_rejected(capsys):
+    assert settings.parse({"step_min_percent": 60}).step_min_percent == 60
+    assert settings.parse({"step_min_percent": 150}).step_min_percent == 0
+    assert "step_min_percent" in capsys.readouterr().err
